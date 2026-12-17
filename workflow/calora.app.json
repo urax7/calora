@@ -1,0 +1,3006 @@
+{
+  "id": "3qNnjr0pjV0BFHg6",
+  "name": "[APP] calora",
+  "nodes": [
+    {
+      "id": "calora-1",
+      "name": "Webhook",
+      "webhookId": "a6f1c0de-ca10-4a11-9c0d-ca10aa990001",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        600
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "app/calora",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "nDnk5OGcL2eCrT5V",
+          "name": "calora app secret"
+        }
+      }
+    },
+    {
+      "id": "calora-23",
+      "name": "Route action",
+      "notes": "Routes by body.action and checks the required fields in the same rule. Anything else goes to the fallback output (400).",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        600
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-2",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "get_user"
+                  },
+                  {
+                    "id": "calora-3",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "get_user"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-4",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "create_user"
+                  },
+                  {
+                    "id": "calora-5",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-6",
+                    "leftValue": "={{ $('Webhook').item.json.body.password_hash }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "create_user"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-7",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "save_profile"
+                  },
+                  {
+                    "id": "calora-8",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-9",
+                    "leftValue": "={{ $('Webhook').item.json.body.name }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-10",
+                    "leftValue": "={{ $('Webhook').item.json.body.gender }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-11",
+                    "leftValue": "={{ $('Webhook').item.json.body.height_cm }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gt"
+                    },
+                    "rightValue": 0
+                  },
+                  {
+                    "id": "calora-12",
+                    "leftValue": "={{ $('Webhook').item.json.body.weight_kg }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gt"
+                    },
+                    "rightValue": 0
+                  },
+                  {
+                    "id": "calora-13",
+                    "leftValue": "={{ $('Webhook').item.json.body.age }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gt"
+                    },
+                    "rightValue": 0
+                  },
+                  {
+                    "id": "calora-14",
+                    "leftValue": "={{ $('Webhook').item.json.body.activity }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "save_profile"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-15",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "analyze_meal"
+                  },
+                  {
+                    "id": "calora-16",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-17",
+                    "leftValue": "={{ $('Webhook').item.json.body.image_base64 }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-18",
+                    "leftValue": "={{ $('Webhook').item.json.body.date }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-19",
+                    "leftValue": "={{ $('Webhook').item.json.body.time }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "analyze_meal"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-20",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "get_meals"
+                  },
+                  {
+                    "id": "calora-21",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-22",
+                    "leftValue": "={{ $('Webhook').item.json.body.date }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "get_meals"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-100",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "log_meal"
+                  },
+                  {
+                    "id": "calora-101",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-102",
+                    "leftValue": "={{ $('Webhook').item.json.body.date }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-103",
+                    "leftValue": "={{ $('Webhook').item.json.body.time }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-104",
+                    "leftValue": "={{ $('Webhook').item.json.body.title }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-105",
+                    "leftValue": "={{ $('Webhook').item.json.body.items }}",
+                    "operator": {
+                      "type": "array",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-106",
+                    "leftValue": "={{ $('Webhook').item.json.body.total.calories }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "rightValue": 0
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "log_meal"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-107",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "update_meal"
+                  },
+                  {
+                    "id": "calora-108",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-109",
+                    "leftValue": "={{ $('Webhook').item.json.body.meal_id }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-110",
+                    "leftValue": "={{ $('Webhook').item.json.body.title }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-111",
+                    "leftValue": "={{ $('Webhook').item.json.body.items }}",
+                    "operator": {
+                      "type": "array",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-112",
+                    "leftValue": "={{ $('Webhook').item.json.body.total.calories }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "rightValue": 0
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "update_meal"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-113",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "delete_meal"
+                  },
+                  {
+                    "id": "calora-114",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-115",
+                    "leftValue": "={{ $('Webhook').item.json.body.meal_id }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "delete_meal"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-116",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "get_meals_range"
+                  },
+                  {
+                    "id": "calora-117",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-118",
+                    "leftValue": "={{ $('Webhook').item.json.body.from }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-119",
+                    "leftValue": "={{ $('Webhook').item.json.body.to }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "get_meals_range"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-300",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "analyze_text"
+                  },
+                  {
+                    "id": "calora-301",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-302",
+                    "leftValue": "={{ $('Webhook').item.json.body.text }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "analyze_text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-303",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "set_water"
+                  },
+                  {
+                    "id": "calora-304",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-305",
+                    "leftValue": "={{ $('Webhook').item.json.body.date }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-306",
+                    "leftValue": "={{ $('Webhook').item.json.body.cups }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "rightValue": 0
+                  },
+                  {
+                    "id": "calora-307",
+                    "leftValue": "={{ $('Webhook').item.json.body.cups }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "lte"
+                    },
+                    "rightValue": 30
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "set_water"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "calora-308",
+                    "leftValue": "={{ $('Webhook').item.json.body.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "get_water_range"
+                  },
+                  {
+                    "id": "calora-309",
+                    "leftValue": "={{ $('Webhook').item.json.body.username }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-310",
+                    "leftValue": "={{ $('Webhook').item.json.body.from }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  },
+                  {
+                    "id": "calora-311",
+                    "leftValue": "={{ $('Webhook').item.json.body.to }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "get_water_range"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "invalid"
+        }
+      }
+    },
+    {
+      "id": "calora-24",
+      "name": "Respond 400 invalid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        520,
+        1500
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": \"validation_error\", \"message\": \"Unknown action or missing/invalid fields for this action.\" } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "calora-25",
+      "name": "Respond 500 error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1800,
+        1500
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": \"internal_error\", \"message\": \"Something went wrong on our side. Please try again.\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "calora-26",
+      "name": "Find user",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18ScKazGkXJpRYYYGe-SIvfJjJtACiljUx8OqPjSOz6M",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_users",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "username",
+              "lookupValue": "={{ $('Webhook').item.json.body.username }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "calora-28",
+      "name": "User found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "calora-27",
+              "leftValue": "={{ $json.username }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "calora-29",
+      "name": "Respond user",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1000,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"user\": $json } } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "calora-30",
+      "name": "Respond 404 user",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1000,
+        100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": \"not_found\", \"message\": \"No user with this username.\" } }}",
+        "options": {
+          "responseCode": 404
+        }
+      }
+    },
+    {
+      "id": "calora-31",
+      "name": "Check username",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18ScKazGkXJpRYYYGe-SIvfJjJtACiljUx8OqPjSOz6M",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_users",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "username",
+              "lookupValue": "={{ $('Webhook').item.json.body.username }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "calora-33",
+      "name": "Username taken?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "calora-32",
+              "leftValue": "={{ $json.username }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "calora-34",
+      "name": "Respond 409 taken",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1000,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": \"conflict\", \"message\": \"This username is already taken.\" } }}",
+        "options": {
+          "responseCode": 409
+        }
+      }
+    },
+    {
+      "id": "calora-35",
+      "name": "Add user",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        1000,
+        400
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "18ScKazGkXJpRYYYGe-SIvfJjJtACiljUx8OqPjSOz6M",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_users",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "password_hash",
+              "displayName": "password_hash",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gender",
+              "displayName": "gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "height_cm",
+              "displayName": "height_cm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "weight_kg",
+              "displayName": "weight_kg",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "age",
+              "displayName": "age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "activity",
+              "displayName": "activity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "daily_target",
+              "displayName": "daily_target",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "value": {
+            "username": "={{ $('Webhook').item.json.body.username }}",
+            "password_hash": "={{ $('Webhook').item.json.body.password_hash }}",
+            "created_at": "={{ $now.toISO() }}",
+            "updated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "calora-36",
+      "name": "Respond user created",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1240,
+        400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"username\": $('Webhook').item.json.body.username } } }}",
+        "options": {
+          "responseCode": 201
+        }
+      }
+    },
+    {
+      "id": "calora-37",
+      "name": "Save profile",
+      "notes": "daily_target = Mifflin-St Jeor BMR x activity factor.",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        600
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "18ScKazGkXJpRYYYGe-SIvfJjJtACiljUx8OqPjSOz6M",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_users",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "username"
+          ],
+          "schema": [
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "password_hash",
+              "displayName": "password_hash",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gender",
+              "displayName": "gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "height_cm",
+              "displayName": "height_cm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "weight_kg",
+              "displayName": "weight_kg",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "age",
+              "displayName": "age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "activity",
+              "displayName": "activity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "daily_target",
+              "displayName": "daily_target",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "value": {
+            "username": "={{ $('Webhook').item.json.body.username }}",
+            "name": "={{ $('Webhook').item.json.body.name }}",
+            "gender": "={{ $('Webhook').item.json.body.gender }}",
+            "height_cm": "={{ $('Webhook').item.json.body.height_cm }}",
+            "weight_kg": "={{ $('Webhook').item.json.body.weight_kg }}",
+            "age": "={{ $('Webhook').item.json.body.age }}",
+            "activity": "={{ $('Webhook').item.json.body.activity }}",
+            "daily_target": "={{ Math.round((10 * $('Webhook').item.json.body.weight_kg + 6.25 * $('Webhook').item.json.body.height_cm - 5 * $('Webhook').item.json.body.age + ($('Webhook').item.json.body.gender === 'male' ? 5 : -161)) * ({ sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725, very_active: 1.9 }[$('Webhook').item.json.body.activity] ?? 1.2)) }}",
+            "updated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "calora-38",
+      "name": "Respond profile",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        760,
+        600
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"profile\": { \"username\": $json.username, \"name\": $json.name, \"gender\": $json.gender, \"height_cm\": Number($json.height_cm), \"weight_kg\": Number($json.weight_kg), \"age\": Number($json.age), \"activity\": $json.activity, \"daily_target\": Number($json.daily_target) } } } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "calora-39",
+      "name": "Image to file",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        900
+      ],
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "body.image_base64",
+        "binaryPropertyName": "data",
+        "options": {
+          "mimeType": "={{ $('Webhook').item.json.body.mime_type || 'image/jpeg' }}",
+          "fileName": "meal.jpg"
+        }
+      }
+    },
+    {
+      "id": "calora-40",
+      "name": "Analyze meal",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        760,
+        900
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ 'User note: ' + ($('Webhook').item.json.body.note || '(none)') + '\\nWrite \"title\", item names and \"notes\" in ' + ($('Webhook').item.json.body.lang === 'ar' ? 'Arabic' : 'English') + '.' }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "You are Calora, a food and nutrition analysis assistant.\n\nAnalyze the food in the image. The user may also add a short note (ingredients, quantities, cooking method, added oil). Use both the image and the note; the note wins when they disagree.\n\nRules:\n- Identify every visible food or drink separately (e.g. 2 eggs, toast, cheese), with an estimated quantity.\n- Estimate calories (kcal), protein, carbs and fat (grams) for each item, then the totals. Account for cooking method and added oil.\n- If a package label with nutrition facts is visible, use it.\n- Never invent things that are not visible or stated. When a quantity is a guess, say so in \"notes\".\n- If the image does not show food or drink, set is_food to false, items to [], all totals to 0, and explain briefly in \"notes\".\n- Round calories to whole numbers and macros to one decimal."
+            },
+            {
+              "type": "HumanMessagePromptTemplate",
+              "messageType": "imageBinary",
+              "binaryImageDataKey": "data",
+              "imageDetail": "auto"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "calora-41",
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        700,
+        1120
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "WPvYlta3KdVbsMsE",
+          "name": "calora"
+        }
+      }
+    },
+    {
+      "id": "calora-42",
+      "name": "Meal schema",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        860,
+        1120
+      ],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"is_food\": {\n      \"type\": \"boolean\",\n      \"description\": \"true if the image shows food or drink\"\n    },\n    \"title\": {\n      \"type\": \"string\",\n      \"description\": \"Short name of the whole meal\"\n    },\n    \"items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"name\": {\n            \"type\": \"string\"\n          },\n          \"quantity\": {\n            \"type\": \"string\"\n          },\n          \"calories\": {\n            \"type\": \"number\"\n          },\n          \"protein\": {\n            \"type\": \"number\"\n          },\n          \"carbs\": {\n            \"type\": \"number\"\n          },\n          \"fat\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"name\",\n          \"quantity\",\n          \"calories\",\n          \"protein\",\n          \"carbs\",\n          \"fat\"\n        ]\n      }\n    },\n    \"total\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"calories\": {\n          \"type\": \"number\"\n        },\n        \"protein\": {\n          \"type\": \"number\"\n        },\n        \"carbs\": {\n          \"type\": \"number\"\n        },\n        \"fat\": {\n          \"type\": \"number\"\n        }\n      },\n      \"required\": [\n        \"calories\",\n        \"protein\",\n        \"carbs\",\n        \"fat\"\n      ]\n    },\n    \"notes\": {\n      \"type\": \"string\",\n      \"description\": \"Assumptions and estimates, or why this is not food\"\n    }\n  },\n  \"required\": [\n    \"is_food\",\n    \"title\",\n    \"items\",\n    \"total\",\n    \"notes\"\n  ]\n}"
+      }
+    },
+    {
+      "id": "calora-44",
+      "name": "Is food?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1000,
+        900
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "calora-43",
+              "leftValue": "={{ $json.output.is_food }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "calora-45",
+      "name": "Respond 422 not food",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1240,
+        1000
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": \"not_food\", \"message\": $json.output.notes || \"No food found.\" } }}",
+        "options": {
+          "responseCode": 422
+        }
+      }
+    },
+    {
+      "id": "calora-46",
+      "name": "Log meal",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        1800
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1BEx3MhFzOhJnhUgBYd-modsx0lgay7zBjDsWE_P-Zss",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_meals",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "meal_id",
+              "displayName": "meal_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meal",
+              "displayName": "meal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "calories",
+              "displayName": "calories",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "protein",
+              "displayName": "protein",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "carbs",
+              "displayName": "carbs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fat",
+              "displayName": "fat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "value": {
+            "meal_id": "={{ $execution.id }}",
+            "username": "={{ $('Webhook').item.json.body.username }}",
+            "date": "={{ $('Webhook').item.json.body.date }}",
+            "time": "={{ $('Webhook').item.json.body.time }}",
+            "meal": "={{ $('Webhook').item.json.body.title }}",
+            "calories": "={{ $('Webhook').item.json.body.total.calories }}",
+            "protein": "={{ $('Webhook').item.json.body.total.protein ?? 0 }}",
+            "carbs": "={{ $('Webhook').item.json.body.total.carbs ?? 0 }}",
+            "fat": "={{ $('Webhook').item.json.body.total.fat ?? 0 }}",
+            "note": "={{ $('Webhook').item.json.body.note || '' }}",
+            "items": "={{ JSON.stringify($('Webhook').item.json.body.items) }}",
+            "created_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "calora-47",
+      "name": "Respond draft",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1480,
+        800
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"meal\": { \"title\": $json.output.title, \"items\": $json.output.items, \"total\": $json.output.total, \"notes\": $json.output.notes } } } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "calora-48",
+      "name": "Find meals",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        1200
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BEx3MhFzOhJnhUgBYd-modsx0lgay7zBjDsWE_P-Zss",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_meals",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "username",
+              "lookupValue": "={{ $('Webhook').item.json.body.username }}"
+            },
+            {
+              "lookupColumn": "date",
+              "lookupValue": "={{ $('Webhook').item.json.body.date }}"
+            }
+          ]
+        },
+        "combineFilters": "AND",
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "calora-49",
+      "name": "Collect meals",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        760,
+        1200
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "meals",
+        "options": {}
+      }
+    },
+    {
+      "id": "calora-50",
+      "name": "Respond meals",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1000,
+        1200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"meals\": $json.meals.filter(m => m.meal_id) } } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "7ea69b65-1726-46b0-bcda-398ef63aea3f",
+      "name": "Respond meal logged",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        760,
+        1800
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"meal\": { \"meal_id\": $json.meal_id, \"date\": $json.date, \"time\": $json.time, \"title\": $('Webhook').item.json.body.title, \"items\": $('Webhook').item.json.body.items, \"total\": $('Webhook').item.json.body.total, \"note\": $('Webhook').item.json.body.note || '' } } } }}",
+        "options": {
+          "responseCode": 201
+        }
+      }
+    },
+    {
+      "id": "9b58045d-0199-431e-9f03-c58df6f4b743",
+      "name": "Find meal to update",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        2100
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BEx3MhFzOhJnhUgBYd-modsx0lgay7zBjDsWE_P-Zss",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_meals",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "username",
+              "lookupValue": "={{ $('Webhook').item.json.body.username }}"
+            },
+            {
+              "lookupColumn": "meal_id",
+              "lookupValue": "={{ $('Webhook').item.json.body.meal_id }}"
+            }
+          ]
+        },
+        "combineFilters": "AND",
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "0ba5338a-f53e-4839-ad89-37ebd840cc59",
+      "name": "Meal to update found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        2100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "calora-120",
+              "leftValue": "={{ $json.meal_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "fc5a81cb-aeef-4424-9ddd-a64cde59c694",
+      "name": "Update meal",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        1000,
+        2050
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1BEx3MhFzOhJnhUgBYd-modsx0lgay7zBjDsWE_P-Zss",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_meals",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "meal_id"
+          ],
+          "schema": [
+            {
+              "id": "meal_id",
+              "displayName": "meal_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meal",
+              "displayName": "meal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "calories",
+              "displayName": "calories",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "protein",
+              "displayName": "protein",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "carbs",
+              "displayName": "carbs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fat",
+              "displayName": "fat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "value": {
+            "meal_id": "={{ $json.meal_id }}",
+            "meal": "={{ $('Webhook').item.json.body.title }}",
+            "calories": "={{ $('Webhook').item.json.body.total.calories }}",
+            "protein": "={{ $('Webhook').item.json.body.total.protein ?? 0 }}",
+            "carbs": "={{ $('Webhook').item.json.body.total.carbs ?? 0 }}",
+            "fat": "={{ $('Webhook').item.json.body.total.fat ?? 0 }}",
+            "note": "={{ $('Webhook').item.json.body.note || '' }}",
+            "items": "={{ JSON.stringify($('Webhook').item.json.body.items) }}"
+          }
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "f4e0afe4-2914-4ab5-ad11-d27923d12eac",
+      "name": "Respond meal updated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1240,
+        2050
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"meal\": { \"meal_id\": $('Meal to update found?').item.json.meal_id, \"date\": $('Meal to update found?').item.json.date, \"time\": $('Meal to update found?').item.json.time, \"title\": $('Webhook').item.json.body.title, \"items\": $('Webhook').item.json.body.items, \"total\": $('Webhook').item.json.body.total, \"note\": $('Webhook').item.json.body.note || '' } } } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "d844275e-1140-4189-a714-9762a5e713d7",
+      "name": "Respond 404 meal",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1000,
+        2250
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": \"not_found\", \"message\": \"No meal with this id for this user.\" } }}",
+        "options": {
+          "responseCode": 404
+        }
+      }
+    },
+    {
+      "id": "1ec8db39-0d7b-4b08-bc0a-fa094760ccf5",
+      "name": "Find meal to delete",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        2400
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BEx3MhFzOhJnhUgBYd-modsx0lgay7zBjDsWE_P-Zss",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_meals",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "username",
+              "lookupValue": "={{ $('Webhook').item.json.body.username }}"
+            },
+            {
+              "lookupColumn": "meal_id",
+              "lookupValue": "={{ $('Webhook').item.json.body.meal_id }}"
+            }
+          ]
+        },
+        "combineFilters": "AND",
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "89df7d9b-484b-4844-a499-cbacd51ee91c",
+      "name": "Meal to delete found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        2400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "calora-121",
+              "leftValue": "={{ $json.meal_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "facc5f9a-4310-4867-8682-31b639063db6",
+      "name": "Delete meal",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        1000,
+        2400
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1BEx3MhFzOhJnhUgBYd-modsx0lgay7zBjDsWE_P-Zss",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_meals",
+          "mode": "name"
+        },
+        "toDelete": "rows",
+        "startIndex": "={{ $json.row_number }}",
+        "numberToDelete": 1
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "712d9eaf-4085-4162-b189-4fec69114991",
+      "name": "Respond meal deleted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1240,
+        2400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"meal_id\": $('Webhook').item.json.body.meal_id } } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "8d1523e7-95d5-40ee-b726-a3e0ecb2044b",
+      "name": "Find user meals",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        2700
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BEx3MhFzOhJnhUgBYd-modsx0lgay7zBjDsWE_P-Zss",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_meals",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "username",
+              "lookupValue": "={{ $('Webhook').item.json.body.username }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "a4e32897-0a63-44a4-8018-6bb94abce95e",
+      "name": "Collect range",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        760,
+        2700
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "meals",
+        "options": {}
+      }
+    },
+    {
+      "id": "127e805c-f3c1-4e50-9e6b-f7d36c742266",
+      "name": "Respond meals range",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1000,
+        2700
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"meals\": $json.meals.filter(m => m.meal_id && String(m.date) >= $('Webhook').item.json.body.from && String(m.date) <= $('Webhook').item.json.body.to) } } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "a4e0726c-322a-4546-a553-2a09bb71ba44",
+      "name": "Analyze text",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        760,
+        3000
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ 'Meal description: ' + $('Webhook').item.json.body.text + '\\nWrite \"title\", item names and \"notes\" in ' + ($('Webhook').item.json.body.lang === 'ar' ? 'Arabic' : 'English') + '.' }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "You are Calora, a food and nutrition analysis assistant.\n\nThe user describes in words what they ate (any language, often Egyptian Arabic). There is no image.\n\nRules:\n- Split the description into separate foods or drinks, each with a quantity. Use the stated quantity; when none is given, assume a typical single serving and say so in \"notes\".\n- Estimate calories (kcal), protein, carbs and fat (grams) for each item, then the totals. Account for cooking method and added oil when stated or typical (e.g. Egyptian dishes like koshari, ful, taameya).\n- Never add foods the user did not mention.\n- If the text does not describe food or drink, set is_food to false, items to [], all totals to 0, and explain briefly in \"notes\".\n- Round calories to whole numbers and macros to one decimal."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "445d1a44-25fe-4097-b7eb-d86a909ebc1b",
+      "name": "Gemini text",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        700,
+        3220
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "WPvYlta3KdVbsMsE",
+          "name": "calora"
+        }
+      }
+    },
+    {
+      "id": "14abbee0-8892-4d5e-8336-ea1ba385ed2d",
+      "name": "Meal schema text",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        860,
+        3220
+      ],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"is_food\": {\n      \"type\": \"boolean\",\n      \"description\": \"true if the image shows food or drink\"\n    },\n    \"title\": {\n      \"type\": \"string\",\n      \"description\": \"Short name of the whole meal\"\n    },\n    \"items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"name\": {\n            \"type\": \"string\"\n          },\n          \"quantity\": {\n            \"type\": \"string\"\n          },\n          \"calories\": {\n            \"type\": \"number\"\n          },\n          \"protein\": {\n            \"type\": \"number\"\n          },\n          \"carbs\": {\n            \"type\": \"number\"\n          },\n          \"fat\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"name\",\n          \"quantity\",\n          \"calories\",\n          \"protein\",\n          \"carbs\",\n          \"fat\"\n        ]\n      }\n    },\n    \"total\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"calories\": {\n          \"type\": \"number\"\n        },\n        \"protein\": {\n          \"type\": \"number\"\n        },\n        \"carbs\": {\n          \"type\": \"number\"\n        },\n        \"fat\": {\n          \"type\": \"number\"\n        }\n      },\n      \"required\": [\n        \"calories\",\n        \"protein\",\n        \"carbs\",\n        \"fat\"\n      ]\n    },\n    \"notes\": {\n      \"type\": \"string\",\n      \"description\": \"Assumptions and estimates, or why this is not food\"\n    }\n  },\n  \"required\": [\n    \"is_food\",\n    \"title\",\n    \"items\",\n    \"total\",\n    \"notes\"\n  ]\n}"
+      }
+    },
+    {
+      "id": "2dc62cc1-5bdf-4874-a9df-7ec7c94d6252",
+      "name": "Save water",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        3400
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1BEx3MhFzOhJnhUgBYd-modsx0lgay7zBjDsWE_P-Zss",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_water",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "key"
+          ],
+          "schema": [
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cups",
+              "displayName": "cups",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "value": {
+            "key": "={{ $('Webhook').item.json.body.username + '|' + $('Webhook').item.json.body.date }}",
+            "username": "={{ $('Webhook').item.json.body.username }}",
+            "date": "={{ $('Webhook').item.json.body.date }}",
+            "cups": "={{ Math.round(Number($('Webhook').item.json.body.cups)) }}",
+            "updated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "7722128a-85b9-4129-9749-7a230f588353",
+      "name": "Respond water",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        760,
+        3400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"water\": { \"date\": $('Webhook').item.json.body.date, \"cups\": Math.round(Number($('Webhook').item.json.body.cups)) } } } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "f244af73-2acd-48c4-b88f-b79f5a2c0c1b",
+      "name": "Find user water",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "position": [
+        520,
+        3600
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BEx3MhFzOhJnhUgBYd-modsx0lgay7zBjDsWE_P-Zss",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "app_water",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "username",
+              "lookupValue": "={{ $('Webhook').item.json.body.username }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pHNZzGdULXvlVVTI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "3fafaf7b-b973-4f15-9c02-eac4202b0200",
+      "name": "Collect water",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        760,
+        3600
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "days",
+        "options": {}
+      }
+    },
+    {
+      "id": "a53c0f9a-0fa8-48e3-9efe-058590db1a51",
+      "name": "Respond water range",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1000,
+        3600
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"data\": { \"water\": $json.days.filter(d => d.key && String(d.date) >= $('Webhook').item.json.body.from && String(d.date) <= $('Webhook').item.json.body.to).map(d => ({ \"date\": String(d.date), \"cups\": Number(d.cups) || 0 })) } } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Route action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route action": {
+      "main": [
+        [
+          {
+            "node": "Find user",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check username",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Image to file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find meals",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log meal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find meal to update",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find meal to delete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find user meals",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Analyze text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save water",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find user water",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find user": {
+      "main": [
+        [
+          {
+            "node": "User found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User found?": {
+      "main": [
+        [
+          {
+            "node": "Respond user",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check username": {
+      "main": [
+        [
+          {
+            "node": "Username taken?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Username taken?": {
+      "main": [
+        [
+          {
+            "node": "Respond 409 taken",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add user": {
+      "main": [
+        [
+          {
+            "node": "Respond user created",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save profile": {
+      "main": [
+        [
+          {
+            "node": "Respond profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image to file": {
+      "main": [
+        [
+          {
+            "node": "Analyze meal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze meal": {
+      "main": [
+        [
+          {
+            "node": "Is food?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is food?": {
+      "main": [
+        [
+          {
+            "node": "Respond draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 422 not food",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log meal": {
+      "main": [
+        [
+          {
+            "node": "Respond meal logged",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyze meal",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meal schema": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Analyze meal",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find meals": {
+      "main": [
+        [
+          {
+            "node": "Collect meals",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect meals": {
+      "main": [
+        [
+          {
+            "node": "Respond meals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find meal to update": {
+      "main": [
+        [
+          {
+            "node": "Meal to update found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meal to update found?": {
+      "main": [
+        [
+          {
+            "node": "Update meal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 meal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update meal": {
+      "main": [
+        [
+          {
+            "node": "Respond meal updated",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find meal to delete": {
+      "main": [
+        [
+          {
+            "node": "Meal to delete found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meal to delete found?": {
+      "main": [
+        [
+          {
+            "node": "Delete meal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 meal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete meal": {
+      "main": [
+        [
+          {
+            "node": "Respond meal deleted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find user meals": {
+      "main": [
+        [
+          {
+            "node": "Collect range",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect range": {
+      "main": [
+        [
+          {
+            "node": "Respond meals range",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze text": {
+      "main": [
+        [
+          {
+            "node": "Is food?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini text": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyze text",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meal schema text": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Analyze text",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save water": {
+      "main": [
+        [
+          {
+            "node": "Respond water",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find user water": {
+      "main": [
+        [
+          {
+            "node": "Collect water",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect water": {
+      "main": [
+        [
+          {
+            "node": "Respond water range",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Africa/Cairo",
+    "executionOrder": "v1"
+  }
+}
