@@ -6,9 +6,13 @@ function required(name: string): string {
   return value;
 }
 
+// Production webhook of the [APP] calora workflow, reached through the ngrok tunnel.
+// Hardcoded on purpose (owner's choice). Server-only: never imported by client code.
+const N8N_WEBHOOK_URL = "https://swung-wrangle-gizmo.ngrok-free.dev/webhook/app/calora";
+
 export const env = {
   get n8nWebhookUrl() {
-    return required("N8N_WEBHOOK_URL");
+    return N8N_WEBHOOK_URL;
   },
   get n8nAppSecret() {
     return required("N8N_APP_SECRET");

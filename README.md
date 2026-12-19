@@ -33,11 +33,12 @@ Open http://localhost:3000.
 
 | Name | What it is |
 |---|---|
-| `N8N_WEBHOOK_URL` | Production webhook URL of the `[APP] calora` workflow, e.g. `https://n8n.example.com/webhook/app/calora` |
 | `N8N_APP_SECRET` | The same value as the workflow's Header Auth credential (`x-app-secret`) |
 | `SESSION_SECRET` | A random string of 32+ characters, used to sign the session cookie |
 
-All three are server-only. Set them in `.env.local` locally and in the Vercel project settings for deployments. Never commit them.
+The n8n webhook URL is not an env var: it is hardcoded in `src/lib/env.ts` (server-only). Change it there if the tunnel or n8n host changes.
+
+Both variables are server-only. Set them in `.env.local` locally and in the Vercel project settings for deployments. Never commit them.
 
 ## Scripts
 
